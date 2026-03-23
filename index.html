@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laser Software Evaluation: Amada vs. SigmaNEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00467f;
+            --secondary-color: #005b9f;
+            --amada-color: #d32f2f;
+            --sigma-color: #2e7d32;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-light: #666666;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            margin-top: 0;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        h2 { font-size: 2rem; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; margin-top: 40px;}
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .summary-box, .toc-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc-list li {
+            margin-bottom: 10px;
+        }
+
+        .toc-list a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .toc-list a:hover { text-decoration: underline; }
+
+        .comparison-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 300px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            border-top: 5px solid #ccc;
+        }
+
+        .column.amada { border-top-color: var(--amada-color); }
+        .column.sigmanest { border-top-color: var(--sigma-color); }
+
+        .column-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .amada-title { color: var(--amada-color); }
+        .sigma-title { color: var(--sigma-color); }
+
+        .video-card {
+            background: #fafafa;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .video-card h4 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .fallback-link {
+            font-size: 0.85rem;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .fallback-link a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .comparison-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Laser Software Evaluation</h1>
+    <p>Amada VPSS 4ie vs. SigmaNEST &mdash; Technical Demo Comparison</p>
+</header>
+
+<div class="container">
+    <div class="summary-box">
+        <h3>Executive Summary</h3>
+        <p>This document provides a side-by-side technical comparison of Amada VPSS 4ie and SigmaNEST, evaluating their ability to streamline our fabrication workflows, reduce redundant CAD manipulation, and drive our current machine centers (Amada 9kW Fiber Laser & Messer 5-Axis Plasma). The videos below are direct clips from our live discovery demos, categorized by the specific workflow challenges they address.</p>
+    </div>
+
+    <div class="toc-box">
+        <h3>Table of Contents</h3>
+        <ul class="toc-list">
+            <li><a href="#cat1">1. 3D CAD Import & The "Source of Truth"</a></li>
+            <li><a href="#cat2">2. Feature Recognition & Geometry Correction</a></li>
+            <li><a href="#cat3">3. Automated Part Preparation & Scribing</a></li>
+            <li><a href="#cat4">4. 2D Legacy Workflow & In-Workspace Editing</a></li>
+            <li><a href="#cat5">5. Hardware Ecosystem, Operations & Reporting</a></li>
+            <li><a href="#cat6">6. Pricing, Implementation & Strategic Advantage</a></li>
+        </ul>
+    </div>
+
+    <h2 id="cat1">1. 3D CAD Import & The "Source of Truth"</h2>
+    <p><em>Objective: Evaluate how each software interprets SolidWorks assemblies, filters hardware, reads metadata, and unfolds models into flat patterns.</em></p>
+    <div class="comparison-grid">
+        <div class="column amada">
+            <h3 class="column-title amada-title">Amada VPSS 4ie</h3>
+            
+            <div class="video-card">
+                <h4>Metadata Extraction & Sub-Assemblies</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/QO5uExxJFMQ" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=QO5uExxJFMQ" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Confirms that without the expensive SheetWorks add-on, the base VPSS 4ie software cannot read PDM data cards to automatically filter out purchased hardware or tubing. Parts must be sorted manually by thickness.</p>
+            </div>
+
+            <div class="video-card">
+                <h4>Batch Process & Bypassing Multi-Step Workflows</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/4QPDLJLiv6E" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=4QPDLJLiv6E" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Demonstrates using "Batch Process" to analyze a full assembly. It filters parts by thickness and creates the manufacturing models (SEM) for the sheet metal parts without needing intermediate DXF/DWG files.</p>
+            </div>
+
+            <div class="video-card">
+                <h4>Angle Iron vs. Machined Blank Recognition</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/lrDkyXqbjmE" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=lrDkyXqbjmE" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Shows how to force a part drawn as an extruded boss (e.g., angle iron) to convert to sheet metal and unfold properly for the laser.</p>
+            </div>
+
+            <div class="video-card">
+                <h4>Manufacturability & Tooling Checks</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/l3KDntcyZ_U" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=l3KDntcyZ_U" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> The software "introduces the model to reality." If a bend radius is drawn incorrectly for the tooling we own, it adjusts the radius to reality and flags any resulting distortions.</p>
+            </div>
+        </div>
+
+        <div class="column sigmanest">
+            <h3 class="column-title sigma-title">SigmaNEST</h3>
+            
+            <div class="video-card">
+                <h4>Custom Properties & Data Card Integration</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/xTLIJ9b4kiM" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=xTLIJ9b4kiM" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Directly tests the ability to use metadata (rather than pure geometry) as the "Source of Truth" to automatically filter out hardware and non-cut parts natively.</p>
+            </div>
+
+            <div class="video-card">
+                <h4>Flattening Logic & "Source of Truth"</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/xVpnaj8bo18" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=xVpnaj8bo18" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Probes how the software handles flat patterns. Reveals that while SigmaNEST can unfold using its own tables, it prioritizes the active "Flat Pattern" configuration inside SolidWorks, keeping Engineering as the ultimate authority.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="cat2">2. Feature Recognition & Geometry Correction</h2>
+    <p><em>Objective: Observe how the software handles post-processing features (like chamfers) and fixes geometry issues that cause laser stuttering.</em></p>
+    <div class="comparison-grid">
+        <div class="column amada">
+            <h3 class="column-title amada-title">Amada VPSS 4ie</h3>
+            <div class="video-card">
+                <h4>Non-Laser Feature Recognition</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/Qw1qDZ6iMN8" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=Qw1qDZ6iMN8" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Relies on geometry measurement to detect features (e.g., countersinks). You can set rules to automatically apply specific cutting strategies (like cutting a through-hole for a modeled chamfer).</p>
+            </div>
+            <div class="video-card">
+                <h4>Fixing the "Segmented" SolidWorks Export Issue</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/pvKLLWcqY-M" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=pvKLLWcqY-M" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Solves the laser stuttering issue. While the imported geometry may be segmented, the software prioritizes the "Tool Path," recognizing the segments as a single continuous cut without pausing.</p>
+            </div>
+            <div class="video-card">
+                <h4>Handling Large Radii & Rolled Parts</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/QGS0dSUWCbo" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=QGS0dSUWCbo" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Large radii are converted to "Step Bends." You can also flag a specific bend as a "Roller" bend so the software knows not to generate a press brake program for it.</p>
+            </div>
+        </div>
+        
+        <div class="column sigmanest">
+            <h3 class="column-title sigma-title">SigmaNEST</h3>
+            <div class="video-card">
+                <h4><em>(No Direct Feature Correction Video Processed)</em></h4>
+                <p class="desc"><em>Note: SigmaNEST handles 3D models and native SolidWorks imports directly, bypassing the DWG-export stuttering issue by reading the native SolidWorks arcs/splines. Milled edges/chamfers are imported as lines that must be manually set to "no cut" in the workspace.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="cat3">3. Automated Part Preparation & Scribing</h2>
+    <p><em>Objective: Automating downstream alignment marks, part identification, grain constraints, and tabbing.</em></p>
+    <div class="comparison-grid">
+        <div class="column amada">
+            <h3 class="column-title amada-title">Amada VPSS 4ie</h3>
+            <div class="video-card">
+                <h4>Automated Scribing & Part Naming</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/ShKgFZrNPbs" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=ShKgFZrNPbs" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Automatically places part names (etching) and bend lines based on rules (e.g., 1 inch from edge) directly from the 3D model.</p>
+            </div>
+            <div class="video-card">
+                <h4>Procedural & Custom Tabs</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/fsH9QjcImjU" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=fsH9QjcImjU" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Creating automation rules for tabbing based on part size, and applying manual custom tabs to specific sheets/parts.</p>
+            </div>
+            <div class="video-card">
+                <h4>Nesting Rules & Grain Constraints</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/kzmtoQIhD5A" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=kzmtoQIhD5A" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Tests the software's ability to prioritize grain direction or mechanical slat support to prevent tip-ups on long parts.</p>
+            </div>
+            <div class="video-card">
+                <h4>Material Orientation (Textured Materials)</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/59Z9Z0wFk3Y" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=59Z9Z0wFk3Y" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Confirms the software easily handles materials that must be cut face-down (like diamond plate) to protect surface finishes.</p>
+            </div>
+        </div>
+
+        <div class="column sigmanest">
+            <h3 class="column-title sigma-title">SigmaNEST</h3>
+            <div class="video-card">
+                <h4>Automated Scribing (Text & Bend Lines) - Part 1</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/HOIDzdKsa8w" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=HOIDzdKsa8w" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Automating downstream press brake and assembly marks.</p>
+            </div>
+            <div class="video-card">
+                <h4>Automated Scribing (Text & Bend Lines) - Part 2</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/Xr1MHASyk1U" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=Xr1MHASyk1U" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Confirms the software handles dynamic sizing to prevent scribes from running off the edge of smaller parts.</p>
+            </div>
+            <div class="video-card">
+                <h4>Intelligent CAM Automation & Material Orientation</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/RNfiHorwfx8" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=RNfiHorwfx8" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Features deep machine intelligence to prevent part tip-ups and crashes without manual intervention. Addresses flipping/re-orienting parts.</p>
+            </div>
+            <div class="video-card">
+                <h4>Advanced Tab, Heat Dissipation & Profile Destruct</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/LZROcSuZ6z8" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=LZROcSuZ6z8" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Deep dive into CAM tools used to control heat load on the sheet and destruct internal cutouts so they fall through the slats.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="cat4">4. 2D Legacy Workflow & In-Workspace Editing</h2>
+    <p><em>Objective: Evaluating how easily Steve and Scott can handle legacy AutoCAD DWGs, batch import master files, and split oversized parts on the fly.</em></p>
+    <div class="comparison-grid">
+        <div class="column amada">
+            <h3 class="column-title amada-title">Amada VPSS 4ie</h3>
+            <div class="video-card">
+                <h4>Batch Importing Individual DXFs</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/DjS0dHIbBp0" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=DjS0dHIbBp0" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> You can drag and drop multiple part files or DXFs into the nesting engine simultaneously to skip opening them one by one.</p>
+            </div>
+            <div class="video-card">
+                <h4>Splitting Oversized Parts</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/B7v7PttILsE" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=B7v7PttILsE" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Discusses splitting parts using bend lines. Amada recommends performing splits in SolidWorks as the native CAD is better suited for it.</p>
+            </div>
+            <div class="video-card">
+                <h4>3D & 2D Editing / Splitting Parts (Part 1 & 2)</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/kjIASeaBbkk" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=kjIASeaBbkk" target="_blank">Watch (Part 1) on YouTube &nearr;</a></div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/lhrhwasRNgY" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=lhrhwasRNgY" target="_blank">Watch (Part 2) on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Exposes that Amada's internal 2D drawing tools are rigid and cumbersome compared to other options, validating the concern that Amada prefers these tasks pushed back to Engineering.</p>
+            </div>
+        </div>
+
+        <div class="column sigmanest">
+            <h3 class="column-title sigma-title">SigmaNEST</h3>
+            <div class="video-card">
+                <h4>Splitting Oversized Parts (In-Workspace 2D Editing)</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/vtISxSW5jl4" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=vtISxSW5jl4" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Demonstrates natively extracting geometry, drawing a break line, and converting it back to a nested part. Proves SigmaNEST's 2D editing environment is robust enough to eliminate kicking parts back to AutoCAD.</p>
+            </div>
+            <div class="video-card">
+                <h4>DWG Workflow, Batch Importing & Tag Mapping</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/UIibHvY0Wpo" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=UIibHvY0Wpo" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Confirms seamless bulk-import of master-file DWGs containing multiple bodies. Confirms we can keep our current AutoCAD labeling conventions without proprietary re-typing.</p>
+            </div>
+            <div class="video-card">
+                <h4>Layer Mapping for 2D Exports</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/zUN7qPyUNrU" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=zUN7qPyUNrU" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Shows mapping legacy drawing layers (cut lines vs. scribe lines) to automate processing even if still using 2D DWG exports.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="cat5">5. Hardware Ecosystem, Operations & Reporting</h2>
+    <p><em>Objective: Machine compatibility, remnant tracking, handling mixed-fleet operations, and generating shop-floor travelers.</em></p>
+    <div class="comparison-grid">
+        <div class="column amada">
+            <h3 class="column-title amada-title">Amada VPSS 4ie</h3>
+            <div class="video-card">
+                <h4>Exporting to Non-Amada Machines (Messer Plasma)</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/fCoIQvMkAwg" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=fCoIQvMkAwg" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Not officially supported. Amada does not support non-Amada drivers, meaning the plasma table will remain on separate software.</p>
+            </div>
+            <div class="video-card">
+                <h4>Tower Automation & Machine Control</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/THt8FZYw9CE" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=THt8FZYw9CE" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Confirms full capability to drive the Amada automation tower for lights-out operation without extra middleware.</p>
+            </div>
+            <div class="video-card">
+                <h4>Remnant Handling & Nesting Cut Paths</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/qD8NphX61Ng" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=qD8NphX61Ng" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Remnants are automatically tracked, sized, and saved back to the library. Supports skeleton sheets and auto-nests based on pre-set profiles.</p>
+            </div>
+            <div class="video-card">
+                <h4>Mixing Jobs for Material Yield</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/78X0twRNrsI" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=78X0twRNrsI" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Verifies aggregation of multiple separate jobs onto a single sheet to maximize material utilization.</p>
+            </div>
+            <div class="video-card">
+                <h4>Downstream Operations & Traveler Documents</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/dSxU4BBGSj4" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=dSxU4BBGSj4" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Discusses the HTML report outputs and barcodes that can be adapted to audit parts coming off a nest.</p>
+            </div>
+        </div>
+
+        <div class="column sigmanest">
+            <h3 class="column-title sigma-title">SigmaNEST</h3>
+            <div class="video-card">
+                <h4>Ecosystem Versatility (Press Brakes & Mixed Fleets)</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/wsOzZMMZ3v4" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=wsOzZMMZ3v4" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Probes whether SigmaNEST can serve as a universal driver for the Messer Plasma, Amada Laser, and potential future press brakes to consolidate the shop floor.</p>
+            </div>
+            <div class="video-card">
+                <h4>Machine Ecosystem & Mixed Fleet Control</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/83CFHvXzfdQ" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=83CFHvXzfdQ" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Validates the "One Platform" hypothesis. SigmaNEST stores separate parameters for different machines and natively drives the Messer plasma's 5-axis bevel head, potentially eliminating OmniWin.</p>
+            </div>
+            <div class="video-card">
+                <h4>Cross-Machine Remnant Tracking</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/DNhwr_SgmZA" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=DNhwr_SgmZA" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Inventory tracking spans the mixed-fleet floor. A remnant created on the Amada laser can be logged and utilized on the Messer plasma.</p>
+            </div>
+            <div class="video-card">
+                <h4>Downstream Organization & Reporting (Parts 1 & 2)</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/-QyLtQwll-g" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=-QyLtQwll-g" target="_blank">Watch (Part 1) on YouTube &nearr;</a></div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/AJvs8g6ExG8" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=AJvs8g6ExG8" target="_blank">Watch (Part 2) on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Generation of highly visual traveler documents to help operators efficiently denest and sort mixed jobs into the correct project bins.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="cat6">6. Pricing, Implementation & Strategic Advantage</h2>
+    <p><em>Objective: Total cost of ownership, risk mitigation, and the core philosophy of each software platform.</em></p>
+    <div class="comparison-grid">
+        <div class="column amada">
+            <h3 class="column-title amada-title">Amada VPSS 4ie</h3>
+            <div class="video-card">
+                <h4>Amada's Competitive Advantage</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/o26reUOpLmI" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=o26reUOpLmI" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Colby's explanation of Amada's value proposition: deep, proprietary integration directly into the machine controllers that third-party software cannot replicate.</p>
+            </div>
+            <div class="video-card">
+                <h4>Cost Structure & Value</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/ezTrR60vWoA" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=ezTrR60vWoA" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> A two-seat floating package with a required server is ~$60,000 (includes 5 years maintenance). The Bending Module is sold separately. (Note: IT requirements dictate a dedicated SQL Virtual Machine).</p>
+            </div>
+            <div class="video-card">
+                <h4>Training & Implementation Support</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/gf-GGtONlXI" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=gf-GGtONlXI" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Addresses the transition phase. Confirms the purchase includes remote/classroom training followed by an on-site implementation engineer to tune the system.</p>
+            </div>
+        </div>
+
+        <div class="column sigmanest">
+            <h3 class="column-title sigma-title">SigmaNEST</h3>
+            <div class="video-card">
+                <h4>Software Structure & Pricing Model</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/8orQaZyvyU4" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=8orQaZyvyU4" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Addresses potential hidden costs. Confirms automated importing, 2D splitting, and metadata reading all happen within the standard product base package (approx. ~$30,000 for two seats).</p>
+            </div>
+            <div class="video-card">
+                <h4>Risk Mitigation & User Adoption</h4>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/mLT2380GjXE" allowfullscreen></iframe></div>
+                <div class="fallback-link"><a href="https://www.youtube.com/watch?v=mLT2380GjXE" target="_blank">Watch on YouTube &nearr;</a></div>
+                <p class="desc"><strong>Summary:</strong> Discusses securing a "conditional PO" or trial period to ensure the daily operators can validate the efficiency gains in real-world scenarios before the company fully commits capital.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Scott Equipment Company - Internal Document. All rights reserved.</p>
+    </footer>
+</div>
+
+</body>
+</html>
